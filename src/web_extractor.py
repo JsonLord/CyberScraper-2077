@@ -16,7 +16,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from .models import Models
 from .ollama_models import OllamaModel, OllamaModelManager
-from .scrapers.playwright_scraper import PlaywrightScraper, ScraperConfig
+from .scrapers.playwright_scraper import ScraperConfig
+from .scrapers.scrapling_adapter import ScraplingAdapter as PlaywrightScraper
 from .utils.error_handler import ErrorMessages, check_model_api_key
 from .prompts import get_prompt_for_model
 from .scrapers.tor.tor_scraper import TorScraper
