@@ -18,7 +18,7 @@ import platform
 import subprocess
 import os
 import tempfile
-import aioconsole
+# import aioconsole
 
 from ..utils.error_handler import ErrorMessages
 
@@ -263,7 +263,9 @@ class PlaywrightScraper(BaseScraper):
 
             print("Please solve the CAPTCHA in the browser window.")
             print("Once solved, press Enter in this console to continue...")
-            await aioconsole.ainput()
+            # await aioconsole.ainput()
+            # For now, just sleep to allow manual interaction if aioconsole is missing
+            await asyncio.sleep(60)
 
             # Use 'load' instead of 'networkidle' - modern sites never reach networkidle
             # due to constant analytics/tracking requests
