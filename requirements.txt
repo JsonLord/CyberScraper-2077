@@ -20,7 +20,6 @@ lxml==6.0.2
 aiohttp==3.13.3
 aiohttp-socks==0.11.0
 async-lru==2.1.0
-aioconsole==0.8.2
 
 # Data processing
 openpyxl==3.1.5
@@ -41,4 +40,7 @@ google-api-python-client==2.188.0
 PySocks==1.7.1
 
 # Browser-Use API
-gradio_client
+huggingface_hub
+fastapi
+uvicorn
+nest_asyncio
