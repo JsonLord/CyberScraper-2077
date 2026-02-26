@@ -11,7 +11,6 @@ import random
 from typing import List, Optional, Any, Dict
 from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 
-import aioconsole
 from scrapling import StealthyFetcher, DynamicFetcher
 from scrapling.spiders import Spider, Response, SessionManager
 from .base_scraper import BaseScraper
@@ -82,25 +81,21 @@ class ScraplingAdapter(BaseScraper):
 
     async def _fetch_with_captcha(self, url: str, proxy: str | None) -> List[str]:
         """
-        Handle CAPTCHA by pausing execution.
+        Handle CAPTCHA. In API mode, we cannot pause for user input.
         """
-        self.logger.info("Waiting for user to solve CAPTCHA...")
-
-        async def captcha_waiter(page):
-            print("Please solve the CAPTCHA in the browser window.")
-            print("Once solved, press Enter in this console to continue...")
-            await aioconsole.ainput()
-            await page.wait_for_load_state('load', timeout=5000)
+        self.logger.warning("CAPTCHA handling requested but interactive input is not available in API mode.")
 
         try:
+            # Just wait a bit and hope? Or try to solve automatically if configured?
+            # For now, just use standard stealth fetch and hope it passes.
+            # If we really need manual solving, we'd need a different architecture (e.g. VNC, screenshots)
             response = await StealthyFetcher.async_fetch(
                 url,
-                headless=False, # Show browser
+                headless=self.config.headless,
                 proxy=proxy,
-                page_action=captcha_waiter,
                 network_idle=True,
                 wait_for_selector="body",
-                timeout=120000 # Increase timeout for manual solving (2 mins)
+                timeout=self.config.timeout or 30000
             )
             return [response.body.decode("utf-8")]
         except Exception as e:

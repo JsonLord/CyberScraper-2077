@@ -84,6 +84,10 @@ RUN mkdir -p /home/user/.streamlit && chown -R user:user /home/user
 # Copy the rest of the application
 COPY --chown=user:user . .
 
+# Install Scrapling in editable mode and its browser dependencies
+RUN uv pip install --system -e ./Scrapling[fetchers]
+RUN playwright install chromium
+
 # Set permissions for the start script
 RUN chmod +x start.sh
 
