@@ -40,7 +40,7 @@ google-api-python-client==2.188.0
 PySocks==1.7.1
 
 # Browser-Use API
-gradio_client
 huggingface_hub
 fastapi
 uvicorn
+nest_asyncio
